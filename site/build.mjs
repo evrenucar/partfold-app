@@ -48,7 +48,7 @@ export async function build(out){
  add('app/manifest.webmanifest',JSON.stringify({...manifest,start_url:'./',scope:'./',theme_color:'#f2f2ef',background_color:'#f2f2ef',icons}))
  const landing=await source('site/index.html')
  add('index.html',landing.replace('<!-- cabinet -->',cabinet()))
- for(const path of ['site.css','tour.js','inventory.webp','atlas.webp','buying.webp'])add(path,await read('site/'+path))
+ for(const path of ['site.css','tour.js','partfold-hand.woff2','inventory.webp','graph.webp','atlas.webp','buying.webp'])add(path,await read('site/'+path))
  const hash=createHash('sha256')
  for(const [name,bytes] of assets)hash.update(name).update(bytes)
  const worker=await source('site/worker.js')

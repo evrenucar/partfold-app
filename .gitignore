@@ -18,6 +18,7 @@
 !/site/*.js
 !/site/*.svg
 !/site/*.webp
+!/site/partfold-hand.woff2
 !/site/icon-*.png
 !/Start Partfold.command
 !/bin/

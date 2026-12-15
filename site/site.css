@@ -1,4 +1,5 @@
 @font-face{font-family:Inter;src:url(app/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Partfold Hand';src:url(partfold-hand.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{--ink:#191a17;--paper:#f7f7f2;--signal:#b8340f;--sub:#51524e;--line:#c8c9c1;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
 html{scroll-padding-top:22px}
@@ -28,7 +29,8 @@ nav a:hover,.under:hover,.rule a:hover,.spec:hover{color:var(--signal)}
 .tag,.rule,.hint,.number,.qty{font:500 12px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .tag{gap:10px;font-size:12px}
 .tag span{height:8px;width:8px;background:var(--signal)}
-h1{font-size:clamp(65px,7.4vw,108px);font-weight:615;line-height:.98;letter-spacing:-.062em;margin:28px 0 25px -.052em}
+/* The p descender and l ascender meet on the same column of a 16-cell em. */
+h1{font:700 clamp(33px,3.8vw,56px)/1 'Partfold Hand',Inter,sans-serif;letter-spacing:0;word-spacing:0;white-space:nowrap;margin:28px 0 25px}
 h1 span{color:var(--signal)}
 .lede{max-width:398px;font-size:clamp(17px,1.35vw,20px);color:var(--sub);line-height:1.58;letter-spacing:-.021em}
 .actions{gap:30px;margin-top:38px}
@@ -49,9 +51,9 @@ figcaption{margin:10px 0 0 12%;gap:16px}
 .selection{gap:12px}
 .step{justify-content:center;flex:none;width:38px;height:38px;border:1px solid var(--line)}
 .previous svg{transform:rotate(180deg)}
-.spec{gap:10px;justify-content:center;min-width:247px;line-height:1.24}
+.spec{gap:10px;justify-content:center;min-width:247px;min-height:38px;line-height:1.24}
 .spec strong{font-size:13px;font-weight:560}
-.spec .icon{width:13px}
+.spec .icon{width:17px;height:17px;stroke-width:2}
 .number,.qty{letter-spacing:.02em}
 .number{color:var(--signal)}
 .qty{white-space:nowrap}
@@ -87,14 +89,13 @@ footer,footer nav{font-size:13px}
  .hint{display:none}
  figcaption{justify-content:center;margin-left:4%}
  .tourGrid{grid-template-columns:35% 60%;gap:5%}
- h1{font-size:7.65vw}
  .lede{max-width:21em}
 }
 @media(max-width:850px){
  header{height:74px}
  .brand img{width:130px}
  .hero{grid-template-columns:1fr;padding-block:76px 90px}
- h1{font-size:clamp(64px,12vw,96px)}
+ h1{font-size:clamp(32px,6.1vw,49px)}
  .intro{padding-left:3%}
  .lede{max-width:420px}
  .specimen{max-width:580px;margin:40px auto 0}
@@ -115,7 +116,7 @@ footer,footer nav{font-size:13px}
  .hero{padding-block:61px 68px;min-height:0}
  .intro{padding-left:0}
  .tag{font-size:11px}
- h1{margin-top:21px;margin-bottom:20px;font-size:clamp(52px,15.2vw,81px)}
+ h1{margin-top:21px;margin-bottom:20px;font-size:clamp(29px,8.15vw,43px)}
  .lede{font-size:16px;max-width:22em}
  .actions{gap:25px;margin-top:26px}
  .launch{font-size:15px;padding:15px 19px;gap:32px}

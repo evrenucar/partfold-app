@@ -67,6 +67,19 @@ test('the landing page, browser modules, manifest and CSS resolve inside a proje
  for(const icon of manifest.icons)check(path,icon.src)
 })
 
+test('each tour option has its own preview in button order, with only the first shown initially',async()=>{
+ const html=await read('index.html')
+ const views=[...html.matchAll(/<button [^>]*data-view="([^"]+)"[^>]*>/g)]
+ const previews=html.match(/<figure id="preview">([\s\S]*?)<\/figure>/)[1]
+ const images=[...previews.matchAll(/<img [^>]*src="([^"]+)"[^>]*>/g)]
+ assert.equal(new Set(views.map(v=>v[1])).size,4)
+ assert.deepEqual(images.map(img=>img[1]),views.map(view=>view[1]+'.webp'))
+ for(const [i,view] of views.entries()){
+  assert.ok(view[0].includes('aria-pressed="'+(i===0)+'"'))
+  assert.equal(images[i][0].includes(' hidden'),i!==0)
+ }
+})
+
 test('all sixteen drawers link to the named sample record',async()=>{
  const html=await read('index.html')
  const labels=[...html.matchAll(/data-code="(\d{6})" data-name="([^"]*)" data-qty="(\d+)"/g)]
@@ -109,7 +122,7 @@ test('offline installation caches both entry points and leaves other Pages proje
   return ready
  }
  assert.equal(await message(),true)
- for(const path of ['','#tour','app/','app/#sample/000509','app/index.html#sample/000501','app/mask-engine.mjs','core/model.mjs','portable/bundle.mjs']){
+ for(const path of ['','#tour','partfold-hand.woff2','graph.webp','app/','app/#sample/000509','app/index.html#sample/000501','app/mask-engine.mjs','core/model.mjs','portable/bundle.mjs']){
   const url=base+path
   pending=null
   events.fetch({request:new Request(url),respondWith:waitUntil})
