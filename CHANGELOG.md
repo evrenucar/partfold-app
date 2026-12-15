@@ -1,5 +1,9 @@
 # Release notes
 
+## v0.1.1 · Workshop photos
+
+Restored the original Adafruit product photos and cutouts in the sample workshop, tour and downloads. Reopen the app online to update the offline cache. Existing inventories and imported ZIPs stay unchanged.
+
 ## v0.1.0 · First public preview
 
 - Find parts by name, sticker or location. Follow loans, stock levels and orders.

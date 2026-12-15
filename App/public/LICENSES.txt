@@ -1,3 +1,9 @@
+Sample workshop photography — Adafruit Industries
+Product photos, crops, the printer kit and images in the tour come from
+the Adafruit catalog. The Partfold license does not grant rights to the
+photographs. For individual credits and product links see
+https://github.com/evrenucar/partfold-app/blob/main/App/Photo%20sources.md
+
 Partfold includes software and assets under the following independent terms.
 Lucide icons — ISC
 jsQR — Apache License 2.0

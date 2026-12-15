@@ -169,7 +169,12 @@ for(const [file,items,boxes,images,events] of [
  const treeLinks=[...tree.matchAll(/\]\(((?:Items|Locations)\/[^)]+)\)/g)].map(([,s])=>decodeURI(s))
  assert.deepEqual(treeLinks.sort(),links.sort())
  assert.match(tree,/^  - /m)
- if(items===40)assert.match(tree,/^        - \[ADXL326[^\n]*\(Items\/000548-/m)
+ if(items===40){
+  assert.match(tree,/^        - \[ADXL326[^\n]*\(Items\/000548-/m)
+  for(const r of restored.records.filter(r=>!r.box)){
+   assert.ok(restored.images[r.photo]===await jpeg(r.product),'Rebuild the sample ZIP for product '+r.product)
+  }
+ }
  assert.match(start,/!\[\[Inventory\.base#Gallery\]\]/)
  assert.match(decode(files.get('Guide.md')),/snapshot/)
  const base=decode(files.get('Inventory.base'))

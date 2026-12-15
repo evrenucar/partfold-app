@@ -4,7 +4,7 @@
 
 [**Open the app ↗**](https://evrenucar.github.io/partfold-app/app/) · [Take a tour](https://evrenucar.github.io/partfold-app/#tour) · [Latest release](https://github.com/evrenucar/partfold-app/releases/latest) · [Test results](https://github.com/evrenucar/partfold-app/actions/workflows/checks.yml)
 
-[![Partfold in the Orbit 2060 theme showing the illustrated sample workshop and a selected component](site/inventory.webp)](https://evrenucar.github.io/partfold-app/app/#sample/000509)
+[![Partfold in Orbit 2060 showing product photos and the selected ESP32 board](site/inventory.webp)](https://evrenucar.github.io/partfold-app/app/#sample/000509)
 
 ## Try it in a minute
 
@@ -56,3 +56,5 @@ Checks use temporary inventories. GitHub Actions runs them on Linux and macOS. A
 ## License
 
 © 2026 Evren Uçar. [Personal, noncommercial use](LICENSE) is permitted. Commercial use, redistribution and hosting for others require permission. [Bundled components](App/public/LICENSES.txt) and [YAML](App/vendor/yaml.LICENSE) retain their own licenses.
+
+The sample workshop uses [product photographs from Adafruit Industries](App/Photo%20sources.md). Rights to those photographs remain with their respective owners.
