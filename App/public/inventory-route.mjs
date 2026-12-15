@@ -83,11 +83,15 @@ export function seedWorkspace(storage,key,layout){
 // adapter before editing the other inventory, or restore the original URL
 // if the current form still needs the operator's attention.
 export function followInventoryLinks(win,active,canLeave,blocked){
- if(active.kit||active.sync||active.browserOnly)return
+ if(active.sync||active.kit&&!active.browserOnly)return
+ // A drawer link opens the sample once. Normal reloads resume the chosen inventory.
+ if(active.sampleCode)win.history.replaceState(null,'',win.location.pathname)
  let current=win.location.href
  function change(){
-  const next=inventoryRoute(win.location,win.localStorage)
-  if(active.selection===next.selection&&active.space===next.space){
+  const next=inventoryRoute(win.location,win.localStorage,active.browserOnly)
+  const reopen=active.browserOnly?!!next.sampleCode:
+   active.selection!==next.selection||active.space!==next.space
+  if(!reopen){
    current=win.location.href
    return
   }

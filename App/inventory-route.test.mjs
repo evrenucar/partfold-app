@@ -86,6 +86,29 @@ test('links and history navigation replace the adapter only when switching inven
   assert.equal(reloads.length,1)
  }
 })
+test('pasting a drawer link into a running browser app opens only the sample and respects unfinished work',()=>{
+ for(const chosen of ['mine','demo','kit']){
+  const path='/project/app/'
+  const values={'pf-pages-space':chosen}
+  const {win,open,reloads}=browser(path,values)
+  const route=()=>inventoryRoute(win.location,win.localStorage,true)
+  let editing=true,notices=0
+  const stop=followInventoryLinks(win,route(),()=>!editing,()=>notices++)
+  open(path+'#sample/000509')
+  assert.equal(win.location.hash,'')
+  assert.equal(notices,1)
+  editing=false
+  open(path+'#example')
+  open(path+'#sample/123')
+  open(path+'#sample/000509')
+  assert.deepEqual(reloads,['#sample/000509'])
+  assert.equal(route().space,'demo')
+  stop()
+  followInventoryLinks(win,route(),()=>true,assert.fail)
+  assert.equal(win.location.hash,'')
+  assert.equal(route().space,chosen)
+ }
+})
 test('an unfinished entry keeps its original URL, draft and destination',()=>{
  const {win,route,open,reloads}=browser('/index.html#example')
  let editing=true,notices=0

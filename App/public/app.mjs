@@ -1828,7 +1828,6 @@ try{
  }
  header();render();window.scrollTo(0,last.y||0)
  if(route.sampleCode){
-  history.replaceState(null,'',location.pathname)
   const item=rows.find(r=>r.code===route.sampleCode)
   if(item)info(item)
   else toast('This example has changed. Explore the remaining items.')
