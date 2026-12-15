@@ -25,13 +25,16 @@ self.addEventListener('message',event=>{
 })
 self.addEventListener('fetch',event=>{
  const req=event.request
- if(req.method!=='GET'||(!shell.has(req.url)&&req.url!==words))return
+ // Reloading after a hash change can include the fragment in the request.
+ // The app handles it. The cached document is the same for every drawer.
+ const url=req.url.split('#',1)[0]
+ if(req.method!=='GET'||(!shell.has(url)&&url!==words))return
  event.respondWith((async()=>{
   const cache=await caches.open(cacheName).catch(()=>null)
-  const hit=await cache?.match(req)
+  const hit=await cache?.match(url)
   if(hit)return hit
   const response=await fetch(req)
-  if(cache&&response.ok)await cache.put(req,response.clone()).catch(()=>{})
+  if(cache&&response.ok)await cache.put(url,response.clone()).catch(()=>{})
   return response
  })())
 })

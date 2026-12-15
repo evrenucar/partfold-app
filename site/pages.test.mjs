@@ -92,7 +92,7 @@ test('offline installation caches both entry points and leaves other Pages proje
    }
   },
   keys:()=>[...cache.values()],
-  match:r=>cache.get(r.url)
+  match:key=>cache.get(key)
  }
  const old='partfold-pages:'+base+':old'
  const caches={open:async()=>installed,keys:async()=>[old,'partfold-v154','partfold-pages:https://owner.github.io/other/:1'],delete:k=>removed.push(k)}
@@ -109,10 +109,14 @@ test('offline installation caches both entry points and leaves other Pages proje
   return ready
  }
  assert.equal(await message(),true)
- for(const path of ['','app/','app/mask-engine.mjs','core/model.mjs','portable/bundle.mjs']){
+ for(const path of ['','#tour','app/','app/#sample/000509','app/index.html#sample/000501','app/mask-engine.mjs','core/model.mjs','portable/bundle.mjs']){
   const url=base+path
+  pending=null
   events.fetch({request:new Request(url),respondWith:waitUntil})
-  assert.equal((await pending).url,url)
+  assert.equal((await pending)?.url,url.split('#')[0])
+ }
+ for(const path of ['other/#tour','app/?other=1#sample/000509','../app/']){
+  events.fetch({request:new Request(base+path),respondWith:assert.fail})
  }
  cache.delete(base+'app/mask-engine.mjs')
  assert.equal(await message(),false)
