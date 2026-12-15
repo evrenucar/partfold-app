@@ -9,7 +9,6 @@
   <link rel="icon" href="app/mark.svg" type="image/svg+xml">
   <link rel="icon" href="app/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
   <link rel="preload" as="font" type="font/woff2" href="app/inter.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="partfold-hand.woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
   <script defer src="tour.js"></script>
 </head>
@@ -18,7 +17,6 @@
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
     <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
     <symbol id="arrow" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="go-to" viewBox="0 0 20 20"><path d="M1 10h12M8 5l5 5-5 5M11 2h7v16h-7"/></symbol>
   </defs></svg>
   <header class="frame">
     <a class="brand" href="./" aria-label="Partfold home"><img src="app/partfold.svg" alt="Partfold" width="158" height="35"></a>
@@ -30,7 +28,7 @@
     <section class="frame hero" aria-labelledby="headline">
       <div class="intro">
         <p class="tag"><span></span> Local-first inventory</p>
-        <h1 id="headline">Every <span>part</span><br>in its place</h1>
+        <h1 id="headline">Every part<br>in its place<span>.</span></h1>
         <p class="lede">Know what’s in the workshop, which drawer it’s in and who borrowed it. Works offline, right in your browser.</p>
         <div class="actions">
           <a class="launch" href="app/">Open app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -43,7 +41,7 @@
           <span class="hint">Pick a drawer</span>
           <div class="selection">
             <button type="button" class="step previous" aria-label="Previous drawer"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <a class="spec" aria-live="polite" href="app/#sample/000509"><span class="number">000509</span><strong>ESP32 HUZZAH32</strong><span class="qty">×4</span><svg class="icon" aria-hidden="true"><use href="#go-to"/></svg></a>
+            <a class="spec" aria-live="polite" href="app/#sample/000509"><span class="number">000509</span><strong>ESP32 HUZZAH32</strong><span class="qty">×4</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
             <button type="button" class="step next" aria-label="Next drawer"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           </div>
         </figcaption>
@@ -59,13 +57,9 @@
               <strong>Find a part</strong>
               <span>Search by name, sticker or alias. See the count, the location and any outstanding loans.</span>
             </button>
-            <button type="button" data-view="graph" aria-pressed="false" aria-controls="preview">
-              <strong>Browse to find</strong>
-              <span>Forgot the name? Follow the map in Atlas from room to drawer and spot the part by its photo.</span>
-            </button>
             <button type="button" data-view="atlas" aria-pressed="false" aria-controls="preview">
               <strong>Look inside a box</strong>
-              <span>See the contents of each box at a glance. Arrange parts on a canvas or pin them to a photo.</span>
+              <span>Follow a shelf down to its smallest tray. Arrange parts in Atlas or pin them to a photo.</span>
             </button>
             <button type="button" data-view="buying" aria-pressed="false" aria-controls="preview">
               <strong>Restock the shelf</strong>
@@ -75,7 +69,6 @@
         </div>
         <figure id="preview">
           <img width="1380" height="920" loading="lazy" src="inventory.webp" alt="The sample inventory with item details open in the Orbit 2060 theme">
-          <img width="1380" height="920" loading="lazy" src="graph.webp" alt="Atlas map linking a room to its drawers, boxes and individual part photos" hidden>
           <img width="1380" height="920" loading="lazy" src="atlas.webp" alt="The workshop’s nested storage locations in Atlas" hidden>
           <img width="1380" height="920" loading="lazy" src="buying.webp" alt="The buying board showing items to order, deliveries and receipts" hidden>
         </figure>
