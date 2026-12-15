@@ -1,0 +1,30 @@
+.returnFlow,.returnIndex,.returnInstructions{display:grid;min-width:0;gap:14px;grid-template-columns:minmax(0,1fr)}
+.returnFlow :is(.field,.actions,p){margin:0}
+.returnFlow p,.returnFlow small{font-size:13px;font-weight:450;line-height:1.55;color:var(--sub);overflow-wrap:anywhere}
+.returnFlow :is(input,button){min-width:0}
+.returnFlow .field{font-size:13px}
+.returnFlow .actions{position:sticky;bottom:-1px;padding:12px 0;background:var(--surface);border-top:1px solid var(--border)}
+.returnCheck,.returnPrivate,.returnIndex button{display:flex;align-items:center;text-align:left;gap:12px}
+.returnPrivate,.returnInstructions{border-radius:14px;background:var(--mist);padding:14px;font-size:15px;overflow-wrap:anywhere}
+.returnPrivate small,.returnTypes small,.returnIndex small{display:block}
+.returnPrivate>div,.returnIndex button span{flex:1;min-width:0;line-height:1.45}
+.returnTypes,.returnPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.returnTypes{background:var(--mist);padding:4px;border-radius:12px}
+.returnTypes button{display:block;height:56px;background:transparent;color:var(--sub);font-size:14px}
+.returnTypes button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 5px #0001}
+.returnTypes small{font-size:12px;font-variant-numeric:tabular-nums;margin-top:3px}
+.returnPair button,.returnFlow .bare{font-size:14px;height:auto;min-height:42px}
+.stickerProof{display:grid;place-items:center;min-height:135px;padding:13px;background:var(--mist);border-radius:14px}
+.stickerProof svg{width:min(100%,312px);height:auto;max-height:none;filter:drop-shadow(0 1px 3px #0002);border-radius:12px}
+.returnInstructions{gap:10px}
+.returnInstructions>b+small{margin-top:-9px}
+.returnInstructions input[readonly]{font-family:ui-monospace,monospace;font-size:12px}
+.returnIndex{gap:6px}
+.returnIndex button{justify-content:start;padding:10px 12px;border:1px solid var(--border);overflow-wrap:anywhere;white-space:normal}
+.returnCheck{font-size:14px;line-height:1.45;cursor:pointer}
+.returnCheck input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:var(--accent)}
+.finderPreview{display:block;width:100%;overflow:hidden;border:1px solid var(--border);border-radius:15px;color-scheme:light}
+@media(max-width:380px){.returnPair button{font-size:13px;padding:0 6px}.returnFlow .actions button{padding-inline:9px}}
+@media print{
+ #print>svg{display:block;max-height:none;max-width:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

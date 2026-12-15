@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="440" viewBox="0 0 1160 440" role="img" aria-labelledby="name">
+<title id="name">Eight boards ordered for the printer project. Five checked in. Three still expected.</title>
+<defs><style>
+text { font-family: Inter, -apple-system, Helvetica, Arial, sans-serif; fill:#232724 }
+.h {font-size:30px;font-weight:700;letter-spacing:-.7px}.k {font-size:13px;font-weight:650;letter-spacing:1.6px;fill:#696f6b}.s{font-size:16px;fill:#606760}.b{font-size:20px;font-weight:600;letter-spacing:-.3px}.num{font-size:42px;font-weight:700}.line{fill:none;stroke:#8d9490;stroke-width:2}
+</style>
+<g id="pcb"><rect width="29" height="43" rx="4" fill="currentColor"/><rect x="7" y="12" width="15" height="16" rx="1" fill="#192d2c"/><path d="M10 1h9v6h-9z" fill="#dddcd5"/><path d="M4 5v33M25 5v33" stroke="#fff1ba" stroke-width="2.7" stroke-dasharray="2.5 3.5"/><rect x="10" y="33" width="9" height="4" rx="1" fill="#fff1ba"/></g>
+<g id="five" color="#13816f"><use href="#pcb"/><use href="#pcb" x="35"/><use href="#pcb" x="70"/><use href="#pcb" x="105"/><use href="#pcb" x="140"/></g>
+<g id="three" color="#d4632e"><use href="#pcb"/><use href="#pcb" x="35"/><use href="#pcb" x="70"/></g>
+<path id="arrow" d="M-6 -5 0 0-6 5" stroke-linecap="round" stroke-linejoin="round" class="line"/>
+</defs>
+<rect width="1160" height="440" fill="#f6f7f4" rx="20"/>
+<svg x="36" y="23" width="42" height="36" viewBox="0 0 296 250"><g fill="#111111" fill-rule="evenodd">
+<path id="symbol" transform="translate(16 17) scale(24)" d="M0 6L6 0 11 5 7 9 5 7 3 9ZM2 6L3 7 5 5 7 7 9 5 6 2Z"/>
+</g></svg>
+<text x="86" y="54" class="h">Receiving a split order</text><text x="1120" y="50" text-anchor="end" class="k">PRINTER PROJECT  /  ESP32</text>
+<path d="M40 82H1120" stroke="#d7dcd7"/>
+<g transform="translate(40 104)">
+<rect width="214" height="280" rx="14" fill="white" stroke="#d7dcd7"/>
+<text x="22" y="36" class="k">BUY LIST</text>
+<text x="22" y="77" class="b">ESP32 boards</text>
+<text x="22" y="106" class="s">8 needed</text>
+<path d="M22 133H192" stroke="#e1e4df"/>
+<text x="22" y="173" class="s">From a refill,</text><text x="22" y="197" class="s">a wish or a new</text><text x="22" y="221" class="s">project request</text>
+</g>
+<path class="line" d="M254 244H302M532 244H560V169H588M560 244V319H588M878 169H906M878 319H906"/>
+<use href="#arrow" x="302" y="244"/><use href="#arrow" x="588" y="169"/><use href="#arrow" x="588" y="319"/><use href="#arrow" x="906" y="169"/><use href="#arrow" x="906" y="319"/>
+<g transform="translate(306 104)">
+<rect width="226" height="280" rx="14" fill="white" stroke="#d7dcd7"/>
+<text x="25" y="36" class="k">PURCHASE</text><text x="25" y="77" class="b">8 ordered</text>
+<text x="25" y="106" class="s">One supplier</text>
+<use href="#five" x="25" y="139"/><use href="#three" x="25" y="191"/>
+</g>
+<g transform="translate(592 104)">
+<rect width="286" height="130" rx="14" fill="#fff" stroke="#d7dcd7"/>
+<text x="24" y="37" class="b">Parcel 1 · Checked in</text><use href="#five" x="24" y="61"/>
+<rect y="150" width="286" height="130" rx="14" fill="#fff" stroke="#d7dcd7"/>
+<text x="24" y="187" class="b">Parcel 2 · In transit</text><use href="#three" x="24" y="211"/>
+</g>
+<g transform="translate(910 104)">
+<rect width="210" height="130" rx="14" fill="#d9efe8"/><text x="24" y="61" class="num" style="fill:#096251">5</text><text x="24" y="99" class="b" style="fill:#096251">On the shelf</text>
+<rect y="150" width="210" height="130" rx="14" fill="#fae8da"/><text x="24" y="211" class="num" style="fill:#994410">3</text><text x="24" y="249" class="b" style="fill:#994410">Still expected</text>
+</g>
+</svg>

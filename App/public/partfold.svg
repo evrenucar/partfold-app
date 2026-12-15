@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 250" width="1130" height="250">
+<title>Partfold</title>
+<g fill="#111111" fill-rule="evenodd">
+<path id="symbol" transform="translate(16 17) scale(24)" d="M0 6L6 0 11 5 7 9 5 7 3 9ZM2 6L3 7 5 5 7 7 9 5 6 2Z"/>
+<g transform="translate(346 75)">
+<path d="M0 0H41C65 0 80 14 80 35S63 71 39 71H22V100H0ZM22 20V51H40C51 51 58 45 58 35S51 20 39 20Z"/>
+<path transform="translate(74)" d="M0 100L43 -1H63L106 100H83L74 78H32L23 100ZM40 58H66L53 26Z"/>
+<path transform="translate(191)" d="M0 0H46C70 0 84 13 84 34Q84 57 63 65L87 100H61L40 68H22V100H0ZM22 20V49H44C55 49 62 44 62 34S55 20 44 20Z"/>
+<path transform="translate(284)" d="M0 0H84V20H53V100H31V20H0Z"/>
+<path transform="translate(382)" d="M0 0H76V20H22V41H70V61H22V100H0Z"/>
+<path transform="translate(466)" d="M53 -2A53 52 0 1 1 53 102A53 52 0 1 1 53 -2ZM53 18A30 32 0 1 0 53 82A30 32 0 1 0 53 18Z"/>
+<path transform="translate(587)" d="M0 0H22V80H72V100H0Z"/>
+<path transform="translate(672) scale(.99 1)" d="M0 0H39C71 0 92 21 92 50S71 100 39 100H0ZM22 20V80H39C57 80 69 68 69 50S57 20 39 20Z"/>
+</g></g></svg>

@@ -1,0 +1,177 @@
+/* Interface tokens stay separate from the photographs and label print stock. */
+:root{color-scheme:light;--text:#344039;--line:#abb3ad;--dots:#c7cdc5;--surface:white;--muted-surface:#f7f7f5;--success:#14705d;--green-fill:#e4f4ed;--amber:#9a550f;--yellow-fill:#fff3dc;--cool:#315e99;--blue-fill:#edf3ff;--hover:#f1f1ee;--ring:var(--accent)}
+:root,:root[data-accent=olive]{--btn:#99b333;--btn-hover:#afc94c;--on-btn:#151b10;--accent:#576b0d;--brand-text:#485909;--bright-text:#c9e677;--bright-ring:#99b333;--tint:#edf2d8}
+:root[data-accent=green]{--btn:#33ff7d;--btn-hover:#66ff9e;--on-btn:#092619;--accent:#087840;--brand-text:#096332;--bright-text:#82ffaf;--bright-ring:#33ff7d;--tint:#e1f9ea}
+:root[data-accent=blue]{--btn:#0057ba;--btn-hover:#004a9e;--on-btn:#ffffff;--accent:#0057ba;--brand-text:#034eac;--bright-text:#94c7ff;--bright-ring:#69acff;--tint:#e4efff}
+:root[data-accent=purple]{--btn:#b875eb;--btn-hover:#c78df5;--on-btn:#1c0c2b;--accent:#8745bb;--brand-text:#713398;--bright-text:#e4b7ff;--bright-ring:#ca92fa;--tint:#f4e9ff}
+:root{--pale:var(--tint)}
+:root[data-theme=dark]{color-scheme:dark;--text:#d3d9d6;--line:#636e73;--dots:#424b4d;--surface:#191c1e;--muted-surface:#22262a;--hover:#30353a;--mist:#24282b;--ink:#f1f3f5;--sub:#adb3ba;--border:#383e43;--accent:var(--bright-ring);--tint:color-mix(in srgb,var(--btn) 15%,#15191b);--brand-text:var(--bright-text);--success:#7bdcc0;--green-fill:#183b33;--amber:#ffbd76;--yellow-fill:#442f1c;--cool:#98bdfc;--blue-fill:#22304b}
+body,dialog{background:var(--surface);color:var(--ink)}
+/* A dark backdrop must never tint a camera image or QR code. */
+:root[data-theme=dark] .product{mix-blend-mode:normal}
+:root[data-theme=dark] :is(.visual,.preview):has(.product:not(.cutObject)){background:#f7f7f5}
+:root :is(.groups button,.moveAmount button,.cutBrushes button,.batchIntro button)[aria-pressed=true]{background:var(--btn);color:var(--on-btn)}
+:root .groups button[aria-pressed=true] small{color:inherit}
+:root[data-theme=dark] .inPhoto .layoutTag{color:#1b211f}
+:root[data-theme=dark] .atlasBoard:not(.gridBoard) :is(.branchBox,.graphCore,.hub,.sheetName code){box-shadow:0 0 0 1px var(--line)}
+:root[data-theme=dark] #toast{background:#2b3234;box-shadow:0 0 0 1px var(--line),0 8px 20px #0005}
+:root[data-theme=dark] :is(.photoList,.candidateFields,.field) :is(input,textarea,select)::placeholder{color:#939d9f;opacity:1}
+@media print{body:has(#print:not(:empty)),#print{color-scheme:light;background:white;color:black}}
+body .primary,body button.start{color:var(--on-btn);background:var(--btn);border-color:transparent}
+body .primary:hover,body button.start:hover{background:var(--btn-hover)}
+:focus-visible{outline-color:var(--accent)}
+input[type=checkbox],input[type=range],input[type=radio]{accent-color:var(--accent)}
+body .nav.current,body .nav.current:hover{color:var(--brand-text);background:var(--tint)}
+body .nav.current :is(.icon,small){color:inherit}
+.liveFolder{width:100%;justify-content:start;padding:9px 12px;min-height:33px}
+.liveFolder em.warning,.folderInfo em.warning{background:#d97529}
+.folderInfo,.preferences{display:grid;gap:12px}
+.folderInfo h3,.preferences h3{margin:0;font-size:15px}
+.folderInfo h3{display:flex;align-items:center;gap:8px}
+.folderInfo em{display:inline-block;width:9px;height:9px;background:var(--success);border-radius:50%}
+.fileIssue{border-radius:10px;padding:12px;background:var(--yellow-fill);overflow-wrap:anywhere;display:grid;gap:6px;color:var(--amber)}
+.workspaceGroup,.denseSwitch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.workspaceGroup .bare,.preferences p,.preferences small{font-size:12px;color:var(--sub)}
+.workspaceGroup .bare{color:var(--brand-text)}
+.preferences p{margin-top:-10px}
+.moduleList{margin-bottom:5px}
+.moduleList label{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.moduleList label span{flex:1;display:grid;gap:1px}
+.moduleList b,.denseSwitch{font-size:13px;font-weight:590}
+.moduleList svg{color:var(--sub)}
+.prefSwitch{appearance:none;display:inline-block;flex:none;width:36px;height:22px;border-radius:20px;margin:0;padding:3px;background:#a5aaa7;cursor:pointer}
+.prefSwitch:checked{background:var(--btn);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 64%,transparent)}
+.prefSwitch:after{content:"";display:block;width:16px;height:16px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002}
+.prefSwitch:checked:after{transform:translateX(14px);background:var(--on-btn)}
+.prefChoices{display:flex;align-items:stretch;gap:4px;padding:4px;background:var(--mist);border-radius:11px}
+.prefChoices button{font-size:12px;color:var(--sub);flex:1;height:33px;gap:6px;padding:0 3px}
+.prefChoices button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #12141320}
+.prefChoices em{width:15px;height:15px;border-radius:5px;box-shadow:inset 0 0 0 1px #0002}
+.prefChoices.accents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.prefChoices.accents button{justify-content:start;padding:5px 12px;gap:9px;height:40px}
+.prefChoices.accents button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.prefChoices.accents button[aria-pressed=true]:after{content:"";margin-left:auto;width:9px;height:5px;transform:rotate(-45deg) translateY(-2px);border:solid var(--brand-text);border-width:0 0 2px 2px}
+@media (max-width:360px){.prefChoices.accents button{padding-inline:7px;gap:6px}}
+.denseSwitch{padding:1px 0 6px}
+.dense .nav{height:33px}
+.dense .mini{min-height:30px}
+.dense #content .grid{gap:9px}
+.dense .caption{padding:8px 10px}
+.dense .tools{margin-bottom:14px}
+@media(max-width:420px){.workspaceGroup .bare{padding:0 5px}}
+
+/* Category hues identify the same groups on the shelf, inspector and map. */
+:root[data-theme=dark] :is(.categoryPath button,.categoryPath .icon:first-child,.noCategory){
+ color:color-mix(in srgb,var(--hue,var(--sub)) 48%,white)
+}
+:root[data-theme=dark] :is(.groups i,.catMark){box-shadow:inset 0 0 0 1px #fff5}
+:root[data-theme=dark] input::placeholder{color:#939d9f;opacity:1}
+:root[data-theme=dark] .markDots .existingPin{background:#1b211f}
+
+/* A cached app can open before the Mac comes back online. */
+#shell:has(.startupPanel) :is(aside,header){display:none}
+#shell:has(.startupPanel) main{margin:0}
+#content:has(.startupPanel){max-width:none;min-height:100svh;display:grid;place-items:center;padding:20px;background:var(--mist)}
+.startupPanel{width:min(100%,400px);display:grid;gap:21px;padding:clamp(20px,6vw,32px);border:1px solid var(--border);background:var(--surface);border-radius:18px;box-shadow:0 6px 22px #17170f05}
+.startupLogo{display:flex;align-items:center;font-size:21px;font-weight:745;letter-spacing:-.05em;gap:6px;margin-left:-3px}
+.startupFolder{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:625;color:var(--brand-text);overflow-wrap:anywhere}
+.startupPanel h1{font-size:clamp(21px,5.6vw,25px);line-height:1.2;letter-spacing:-.045em;margin:8px 0 0}
+.startupPanel p{margin:10px 0 0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.startupPanel button{min-height:44px;padding-inline:8px}
+.startupOther{display:grid;grid-template-columns:1.2fr 1fr;border-top:1px solid var(--border);padding-top:17px;gap:9px}
+.startupOther small{grid-column:1/-1;color:var(--sub);font-size:12px}
+@media(max-width:350px){.startupOther{grid-template-columns:1fr}}
+
+/* The wordmark and symbol use the supplied artwork in both themes. */
+:root{--pf-logo:url('./partfold.svg');--pf-symbol:url('./mark.svg')}
+:root[data-theme=dark]{--pf-logo:url('./partfold-white.svg');--pf-symbol:url('./mark-white.svg')}
+.pfWordmark{display:block;width:151px;min-width:0;max-width:100%;aspect-ratio:1130/250;background:var(--pf-logo) left center/contain no-repeat}
+.startupLogo .pfWordmark{width:166px}
+@media(min-width:921px){
+ .compact:not(.peek) .brand .railToggle:not(:focus-visible) .icon{display:none}
+ .compact:not(.peek) .brand .railToggle:not(:focus-visible)::before{content:"";width:28px;aspect-ratio:296/250;flex-shrink:0;background:var(--pf-symbol) center/contain no-repeat}
+}
+@media(max-width:650px){.brand .pfWordmark{width:139px}}
+
+/* Workspace settings share the inspector's width on desktop. Only the
+   controls scroll, so switching sections and dismissing stay in reach. */
+#workspaceSettings[open]{display:flex;flex-direction:column;overflow:hidden;padding:0;max-height:min(760px,92dvh);width:min(466px,94vw);color:var(--ink);background:var(--surface)}
+#workspaceSettings::backdrop,dialog.inspector::backdrop{background:rgb(17 21 20 / 25%);backdrop-filter:none}
+#workspaceSettings .top{padding:14px 16px 10px 22px;position:static;border-bottom:0}
+#workspaceSettings .top h2{font-size:19px;line-height:1.28}
+#workspaceSettings .top button{width:36px;height:36px;flex-shrink:0}
+#workspaceSettings .prefPages{flex:none;padding:0 20px;display:flex;gap:12px;border-bottom:1px solid var(--border)}
+.prefPages button{flex:1 1 auto;min-width:0;height:40px;padding:0 1px;border-radius:4px 4px 0 0;font-size:13px;font-weight:550;color:var(--sub)}
+.prefPages button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--accent);font-weight:680}
+#workspaceSettings .preferences{padding:20px 21px;align-content:start;min-height:0;overflow:auto;overscroll-behavior:contain}
+#workspaceSettings p{margin:0;line-height:1.5}
+#workspaceSettings .workspaceGroup:first-child+p{margin-top:-7px}
+#workspaceSettings .workspaceGroup div{display:flex}
+#workspaceSettings .workspaceGroup button{padding-inline:7px;min-height:32px}
+#workspaceSettings .moduleList{margin:0}
+#workspaceSettings .moduleList label{min-height:56px;padding:10px 0}
+#workspaceSettings .moduleList label:first-child{padding-top:2px}
+#workspaceSettings .moduleList label:last-child{border-bottom:0}
+#workspaceSettings label span{gap:3px;line-height:1.35}
+#workspaceSettings .prefSwitch{flex:none}
+.settingsFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;margin-top:auto;padding:13px 20px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--border)}
+.settingsFoot small{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--sub)}
+.settingsFoot small svg{color:var(--success)}
+.settingsFoot button{height:38px;min-width:76px;font-size:13px}
+.preferences select{font-size:14px;padding-block:9px;min-width:0;width:100%}
+.currencyReview,.unitExamples{background:var(--mist);padding:12px 14px;border-radius:12px;display:grid;gap:8px;font-size:13px}
+.currencyReview strong{font-size:15px}
+.currencyExample{display:flex;gap:12px;align-items:center;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.currencyExample span{font-weight:400;color:var(--sub)}
+.currencyReview label{display:flex;align-items:center;gap:9px;line-height:1.45;min-height:38px;cursor:pointer}
+.currencyReview input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:var(--accent)}
+.currencyActions{display:flex;justify-content:end;gap:9px}
+.currencyActions button{height:39px;font-size:13px}
+.currencyReview [role=alert]:empty{display:none}
+.currencyReview [role=alert]{color:var(--ink);font-weight:600}
+.prefChoices.unitChoices button{font-size:14px;height:36px}
+.unitExamples{gap:0;font-size:12px;container-type:inline-size}
+.unitExamples>div{display:grid;grid-template-columns:1.12fr .85fr 1.53fr;align-items:center;gap:3px;padding:8px 0;font-variant-numeric:tabular-nums}
+.unitExamples>div:first-child{padding-top:0}
+.unitExamples>div:last-child{padding-bottom:0}
+.unitExamples>div+div{border-top:1px solid var(--border)}
+.unitExamples>div>:nth-child(2){color:var(--sub);text-align:right}
+.unitExamples>div>:last-child{text-align:right}
+@container(max-width:290px){.unitExamples>div{font-size:11px}}
+.unitOverrides summary{font-size:14px;font-weight:600;cursor:pointer;padding-block:10px}
+.unitOverrides summary small{float:right;font-weight:480}
+.unitOverrides label{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:6px;margin-top:8px}
+.unitOverrides select{width:55%;font-size:13px}
+.unitOverrides button{margin:8px 0 0 auto;font-size:13px;color:var(--brand-text)}
+@media(max-width:380px){#workspaceSettings .prefPages button{font-size:12px}}
+.moneyFormats{display:grid;gap:7px}
+.moneyFormats button{border:1px solid var(--border);min-height:48px;display:grid;grid-template-columns:1fr max-content 16px;justify-items:start;text-align:start;padding:9px 12px;font-size:13px;font-weight:490}
+.moneyFormats button b{font-weight:610;font-variant-numeric:tabular-nums}
+.moneyFormats button[aria-pressed=true]{background:var(--tint);border-color:var(--accent)}
+.moneyFormats button svg{color:var(--brand-text)}
+.moneyFormats button[aria-pressed=false] svg{visibility:hidden}
+:where(html,aside nav,dialog,#detail,.preferences,.pickStockResults){scrollbar-color:color-mix(in srgb,var(--sub) 29%,transparent) transparent;scrollbar-width:thin}
+:where(aside nav,dialog,#detail,.preferences,.pickStockResults):hover{scrollbar-color:color-mix(in srgb,var(--sub) 52%,transparent) transparent}
+:where(html,aside nav,dialog,#detail,.preferences,.pickStockResults)::-webkit-scrollbar{width:6px;height:6px}
+:where(html,aside nav,dialog,#detail,.preferences,.pickStockResults)::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--sub) 32%,transparent);border-radius:10px}
+:where(html,aside nav,dialog,#detail,.preferences,.pickStockResults)::-webkit-scrollbar-track{background:transparent}
+@media(min-width:960px){
+ body.settingsDock{--dock:clamp(355px,29vw,420px)}
+ .settingsDock #detail{visibility:hidden}
+ .settingsDock #workspaceSettings[open]{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:100dvh;width:var(--dock);border-radius:0;border-left:1px solid var(--border);box-shadow:none;z-index:5}
+ .settingsDock #workspaceSettings .top{padding:18px 16px 12px 21px;min-height:72px}
+ .settingsDock aside [data-act="workspace"]{color:var(--brand-text);background:var(--tint)}
+ .settingsDock aside [data-act="workspace"] svg{color:inherit}
+}
+@media(max-width:650px){
+ #workspaceSettings[open]{width:100%;margin:auto 0 0;max-height:93dvh}
+ #workspaceSettings .preferences{padding:17px}
+ #workspaceSettings .prefPages{gap:6px;padding:0 14px}
+ #workspaceSettings .prefPages button{min-height:44px}
+ #workspaceSettings .top{padding:13px 13px 5px 17px}
+}
+@media(max-height:490px){
+ #workspaceSettings .top{min-height:0;padding-block:4px}
+ #workspaceSettings .prefPages button{min-height:33px;height:33px}
+ #workspaceSettings .settingsFoot{padding-block:6px}
+}

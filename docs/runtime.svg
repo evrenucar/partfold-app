@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="648" viewBox="0 0 1160 648" role="img" aria-labelledby="name description">
+<title id="name">Partfold can run with the app window closed</title>
+<desc id="description">Phone, web, local command line and reviewable suggestions feed a shared service. Obsidian edits live files on the same Mac. The eventual Rust core sits below every interface, with a Tauri desktop window as a later step.</desc>
+<defs><style>
+text{font-family:Helvetica,Arial,sans-serif;fill:#1e2826}
+.h{font-size:30px;font-weight:700;letter-spacing:-.7px}
+.k{font-size:13px;font-weight:650;letter-spacing:1.55px;fill:#65706c}
+.s{font-size:16px;fill:#5e6a66}
+.b{font-size:20px;font-weight:600;letter-spacing:-.35px}
+.code{font-family:Menlo,monospace;font-size:15px}
+.white{fill:#fff}.mint{fill:#a1e4ce}.green{fill:#12755b}.gray{fill:#bac6c2}.hot{fill:#c74008}
+.bg{fill:#fff;stroke:#d6ded9}
+.line{fill:none;stroke:#7e9089;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<path id="end" d="M-7 -5 0 0-7 5" class="line"/>
+<path id="start" d="M7 -5 0 0 7 5" class="line"/>
+</defs>
+<rect width="1160" height="648" fill="#f6f7f4" rx="20"/>
+<svg x="36" y="23" width="42" height="36" viewBox="0 0 296 250"><g fill="#111111" fill-rule="evenodd">
+<path id="symbol" transform="translate(16 17) scale(24)" d="M0 6L6 0 11 5 7 9 5 7 3 9ZM2 6L3 7 5 5 7 7 9 5 6 2Z"/>
+</g></svg>
+<text x="86" y="54" class="h">One inventory, several ways in</text>
+<text x="1120" y="50" text-anchor="end" class="k">PARTFOLD   /   LIVE FOLDER</text>
+<path d="M40 82H1120" stroke="#d7dcd7"/>
+<text x="40" y="118" class="k">CLIENTS</text>
+<text x="385" y="118" class="k">SHARED RULES ON THE MAC</text>
+<text x="816" y="118" class="k">YOUR FILES</text>
+<path class="line" d="M282 181H335V397H282M282 289H385M732 234H816M968 327V357"/>
+<use href="#end" x="385" y="289"/><use href="#end" x="816" y="234"/><use href="#start" x="732" y="234"/>
+<path d="M963 335L968 328 973 335M963 349L968 356 973 349" class="line"/>
+<g transform="translate(40 139)">
+<rect class="bg" width="242" height="84" rx="13"/>
+<text class="b" x="20" y="34">Phone &amp; web</text><text x="20" y="60" class="s">Scan, move, check in</text>
+<rect class="bg" y="108" width="242" height="84" rx="13"/>
+<text class="b" x="20" y="142">Command line</text><text x="20" y="168" class="s">Run with the UI closed</text>
+<rect class="bg" y="216" width="242" height="84" rx="13"/>
+<text x="20" y="250" class="b">Agent</text><text x="20" y="276" class="s">Look up or propose</text>
+</g>
+<g transform="translate(385 139)">
+<rect width="347" height="300" rx="15" fill="#20312f"/>
+<circle cx="26" cy="30" r="5" fill="#80dfbb"/>
+<text x="41" y="35" class="k mint">TODAY   /   JAVASCRIPT</text>
+<text x="22" y="80" class="b white" style="font-size:25px">Inventory runtime</text>
+<text x="22" y="110" class="s gray">Example · move 4 of 8 packs</text>
+<path d="M22 135H325" stroke="#425450"/>
+<g class="code mint">
+<text x="22" y="169" class="mint">01</text>
+<text x="22" y="206" class="mint">02</text>
+<text x="22" y="243" class="mint">03</text>
+</g>
+<text x="56" y="169" class="s white">Check revision &amp; approval</text>
+<text x="56" y="206" class="s white">Validate stock &amp; destination</text>
+<text x="56" y="243" class="s white">Save the split and its history</text>
+<text x="22" y="278" class="code mint">4 in drawer  ·  4 in bag</text>
+</g>
+<g transform="translate(816 139)">
+<rect width="304" height="188" class="bg" rx="13"/>
+<path fill="#e1f3ea" stroke="#148061" stroke-width="1.7" d="M22 25H34L38 29H55V50H22Z"/>
+<text x="67" y="44" class="b">Partfold folder</text>
+<text x="22" y="85" class="s">Item notes, labels and Bases</text>
+<text x="22" y="116" class="s">Photos, files and projects</text>
+<text x="22" y="147" class="s">Current state and activity log</text>
+<rect y="218" width="304" height="82" class="bg" rx="13"/>
+<text x="22" y="250" class="b">Obsidian</text>
+<text x="22" y="276" class="s">Edit fields and Markdown</text>
+</g>
+<text x="40" y="473" class="s">Agent suggestions wait for approval. Browser-only inventories stay separate until you choose to transfer them.</text>
+<path d="M40 501H1120" stroke="#d7dcd7"/>
+<text x="40" y="538" class="k hot">MIGRATION PLAN</text>
+<text class="b" x="40" y="577">1. Lock in behavior</text><text class="s" x="40" y="605">Commands, fixtures and undo</text>
+<path class="line" d="M310 571H353"/><use href="#end" x="353" y="571"/>
+<text class="b" x="385" y="577">2. Port the core to Rust</text><text class="s" x="385" y="605">Match counts, history and files</text>
+<path class="line" d="M686 571H729"/><use href="#end" x="729" y="571"/>
+<text class="b" x="762" y="577">3. Add a Tauri desktop shell</text><text class="s" x="762" y="605">Keep the phone UI. Evaluate egui later.</text>
+</svg>

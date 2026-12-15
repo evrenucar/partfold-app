@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "name": "Eight packs, one project and two later labels",
+      "steps": [
+        {"as":"bench","request":{"op":"execute","command":{"op":"box","name":"Bench","code":"10"}},"expect":{"revision":1,"changes":[{"code":"000010"}]}},
+        {"as":"drawer","request":{"op":"execute","command":{"op":"box","name":"Drawer","parent":"10","code":"11"}},"expect":{"revision":2}},
+        {"as":"bag","request":{"op":"execute","command":{"op":"box","name":"Backpack","code":"20"}},"expect":{"revision":3}},
+        {"as":"project","request":{"op":"execute","command":{"op":"project","name":"Pocket lab"}},"expect":{"revision":4}},
+        {"as":"pack","request":{"op":"execute","command":{"op":"add","name":"LiPo pack","code":"509","qty":8,"parent":"11","category":"Components & Parts","subcategory":"Rechargeable Batteries","type":"LiPo","project":"$project.id","notes":"Ölçü · αβ","fields":{"paid":400,"estimate":315}}},"expect":{"revision":5,"changes":[{"code":"000509"}]}},
+        {"role":"agent","request":{"op":"lookup","query":"509"},"expect":{"records":[{"id":"$pack.id","available":8,"path":["Bench","Drawer"],"type":"LiPo"}]}},
+        {"request":{"op":"execute","rev":4,"command":{"op":"count","item":"509","qty":1}},"error":409},
+        {"as":"split","request":{"op":"execute","command":{"op":"move","item":"509","target":"20","qty":4}},"expect":{"revision":6,"changes":[{"id":"$pack.id"},{}]}},
+        {"request":{"op":"lookup","query":"509"},"expect":{"records":[{"available":4,"path":["Bench","Drawer"]}]}},
+        {"request":{"op":"lookup","query":"$split.changes.1.id"},"expect":{"records":[{"available":4,"path":["Backpack"]}]}},
+        {"role":"agent","request":{"op":"project","id":"$project.id"},"expect":{"available":8,"loaned":0,"items":[{"available":4},{"available":4}]}},
+        {"reopen":true},
+        {"request":{"op":"execute","reverses":"$split.event"},"expect":{"revision":7}},
+        {"request":{"op":"lookup","query":"509"},"expect":{"records":[{"available":8,"path":["Bench","Drawer"]}]}},
+        {"request":{"op":"execute","command":{"op":"assign","item":"509","stickers":["91","92"]}},"expect":{"revision":8}},
+        {"request":{"op":"lookup","query":"509"},"expect":{"records":[{"available":6}]}},
+        {"request":{"op":"lookup","query":"91"},"expect":{"records":[{"available":1,"path":["Bench","Drawer"]}]}},
+        {"request":{"op":"execute","command":{"op":"assign","item":"509","stickers":["92"]}},"error":400},
+        {"request":{"op":"execute","command":{"op":"lend","item":"91","who":"Kim","qty":1}},"expect":{"revision":9}},
+        {"role":"agent","request":{"op":"lookup","query":"91"},"expect":{"records":[{"available":0,"owned":1,"loaned":1}]}},
+        {"role":"agent","request":{"op":"project","id":"Pocket lab"},"expect":{"available":7,"loaned":1}},
+        {"request":{"op":"execute","command":{"op":"return","item":"91","index":0,"qty":1}},"expect":{"revision":10}},
+        {"role":"agent","request":{"op":"project","id":"Pocket lab"},"expect":{"available":8,"loaned":0}},
+        {"request":{"op":"report","name":"fields","key":"509"},"expect":{"value":{"paid":400,"estimate":315}}},
+        {"request":{"op":"report","name":"values","key":"paid"},"expect":{"value":{"totals":{"paid":{"amount":3200}}}}},
+        {"role":"agent","request":{"op":"report","name":"history","key":"509"},"error":403},
+        {"role":"agent","request":{"op":"execute","command":{"op":"remove","item":"509"}},"error":403},
+        {"role":"agent","request":{"op":"lookup","query":"Ölçü"},"expect":{"records":[]}}
+      ]
+    },
+    {
+      "name": "A suggestion needs review before moving stock",
+      "steps": [
+        {"as":"bag","request":{"op":"execute","command":{"op":"box","name":"Bag","code":"20"}},"expect":{"revision":1}},
+        {"as":"lead","request":{"op":"execute","command":{"op":"add","name":"Test lead","code":"11","qty":3}},"expect":{"revision":2}},
+        {"as":"suggestion","role":"agent","request":{"op":"propose","kind":"move","source":"Workbench","item":"$lead.id","target":"$bag.id","qty":2},"expect":{"status":"pending","revision":3}},
+        {"request":{"op":"lookup","query":"11"},"expect":{"records":[{"available":3,"path":[]}]}},
+        {"role":"agent","request":{"op":"execute","command":{"op":"review","id":"$suggestion.id","decision":"accept"}},"error":403},
+        {"reopen":true},
+        {"as":"accepted","request":{"op":"execute","command":{"op":"review","id":"$suggestion.id","decision":"accept"}},"expect":{"revision":4,"changes":[{"id":"$lead.id"},{}]}},
+        {"request":{"op":"lookup","query":"11"},"expect":{"records":[{"available":1,"path":[]}]}},
+        {"request":{"op":"lookup","query":"$accepted.changes.1.id"},"expect":{"records":[{"available":2,"path":["Bag"]}]}},
+        {"request":{"op":"report","name":"pending"},"expect":{"value":[]}},
+        {"request":{"op":"execute","reverses":"$accepted.event"},"expect":{"revision":5}},
+        {"request":{"op":"lookup","query":"11"},"expect":{"records":[{"available":3,"path":[]}]}},
+        {"request":{"op":"report","name":"pending"},"expect":{"value":[{"id":"$suggestion.id"}]}}
+      ]
+    },
+    {
+      "name": "Order eight, check in five, block the duplicate and receive the remainder",
+      "steps": [
+        {"request":{"op":"execute","command":{"op":"box","name":"Tray","code":"54"}},"expect":{"revision":1}},
+        {"as":"project","request":{"op":"execute","command":{"op":"project","name":"New tester"}},"expect":{"revision":2}},
+        {"as":"need","request":{"op":"execute","command":{"op":"need","name":"Prototype board","project":"$project.id","stage":"wish","qty":8}},"expect":{"revision":3}},
+        {"request":{"op":"execute","command":{"op":"need","id":"$need.id","name":"Prototype board","project":"$project.id","stage":"buy","qty":8}},"expect":{"revision":4}},
+        {"as":"order","request":{"op":"execute","command":{"op":"order","reference":"PF-001","supplier":"Sample shop","shipping":295,"lines":[{"need":"$need.id","qty":8,"price":450}]}},"expect":{"revision":5}},
+        {"as":"parcel","request":{"op":"execute","command":{"op":"parcel","order":"$order.id","tracking":"DEMO-1","status":"Ready for pickup","lines":[{"need":"$need.id","qty":5}]}},"expect":{"revision":6}},
+        {"request":{"op":"execute","command":{"op":"receive","order":"$order.id","parcel":"$parcel.id","receipt":"checkin-1","lines":[{"need":"$need.id","qty":5,"parent":"54"}]}},"expect":{"revision":7}},
+        {"request":{"op":"report","name":"orders"},"expect":{"value":[{"open":3,"received":5}]}},
+        {"role":"agent","request":{"op":"project","id":"$project.id"},"expect":{"available":5,"expected":3,"buy":0}},
+        {"reopen":true},
+        {"request":{"op":"execute","command":{"op":"receive","order":"$order.id","parcel":"$parcel.id","receipt":"checkin-1","lines":[{"need":"$need.id","qty":5,"parent":"54"}]}},"error":400},
+        {"as":"rest","request":{"op":"execute","command":{"op":"receive","order":"$order.id","receipt":"checkin-2","lines":[{"need":"$need.id","qty":3,"parent":"54"}]}},"expect":{"revision":8}},
+        {"request":{"op":"report","name":"orders"},"expect":{"value":[{"open":0,"received":8}]}},
+        {"role":"agent","request":{"op":"project","id":"$project.id"},"expect":{"available":8,"expected":0,"buy":0}},
+        {"request":{"op":"execute","reverses":"$rest.event"},"expect":{"revision":9}},
+        {"role":"agent","request":{"op":"project","id":"$project.id"},"expect":{"available":5,"expected":3,"buy":0}}
+      ]
+    }
+  ]
+}

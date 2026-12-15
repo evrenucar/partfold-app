@@ -1,0 +1,133 @@
+dialog:has(.cutoutEditor){width:min(930px,95vw)}
+dialog:has(.cutoutEditor) .body{padding:10px 20px 19px}
+.cutoutEditor{display:flex;flex-direction:column;gap:12px}
+.cutoutEditor [hidden]{display:none!important}
+.cutoutEditor button:disabled{opacity:.42;cursor:default}
+.matteToolbar,.cutUndo,.cutZoom,.cutFooter,.sampleChips,.maskOption{display:flex;gap:6px;align-items:center}
+.matteToolbar{gap:14px}
+.cutZoom{margin-inline:auto}
+.cutZoom button,.cutUndo button,.matteToolbar [data-mask=compare]{height:34px;min-height:34px;font-size:12px;padding:0 10px}
+.cutZoom [data-mask=fit]{min-width:52px;font-weight:625}
+.cutUndo [data-mask=redo] .icon{transform:scaleX(-1)}
+.matteToolbar [data-mask=compare][aria-pressed=true]{background:#263f35;color:white}
+.sampleChips{gap:9px;padding-inline:5px}
+[data-background=light]{background-color:#fff}
+[data-background=dark]{background-color:#232828}
+[data-background=check]{background-color:#fafafa;background-image:conic-gradient(#e4e6e2 25%,transparent 0 50%,#e4e6e2 0 75%,transparent 0);background-size:20px 20px}
+.sampleChips button{border-radius:50%;border:1px solid #0003;width:23px;height:23px;padding:0;background-size:11px 11px}
+.sampleChips button[aria-pressed=true]{outline:1.75px solid #243b32;outline-offset:2px}
+.sampleChips button:hover{outline:2px solid var(--accent);outline-offset:2px}
+.matteWork{display:grid;grid-template-columns:minmax(0,1fr) 222px;gap:21px}
+.cutStage{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:12px;min-width:0;min-height:345px;height:min(54dvh,590px);touch-action:none;user-select:none;isolation:isolate;align-self:stretch}
+.cutStage canvas{position:absolute;top:50%;left:50%;display:block;cursor:crosshair;outline-offset:2px}
+.cutStage[data-mode=hand] canvas{cursor:grab}
+.cutStage[data-mode=hand] canvas:active{cursor:grabbing}
+.cutCursor{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;border:1px solid #fff;box-shadow:0 0 0 1px #19241f,inset 0 0 0 1px #19241f}
+.cutStage[data-mode=erase] .cutCursor{background:#ff551729}
+.cutStage[data-mode=restore] .cutCursor{background:#73eb9944}
+.matteTools{display:flex;flex-direction:column;gap:16px;min-width:0;font-size:13px}
+.cutAutomatic{display:flex;flex-direction:column;gap:7px;align-items:center}
+.cutAutomatic button{width:100%;font-size:13px}
+.cutAutomatic small{font-size:11.5px;color:var(--sub)}
+.cutBrushes{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cutBrushes button{min-height:39px;background:var(--hover);color:var(--text);padding:0 7px;border:1px solid var(--border);font-weight:550;font-size:13px}
+.cutBrushes button:last-child{grid-column:1/-1}
+.cutBrushes [aria-pressed=true]{background:#223a30;color:white;border-color:#223a30}
+.cutBrushes button[aria-pressed=false]:hover{background:var(--hover)}
+.maskOption{font-size:12px;font-weight:565}
+.maskOption input{flex:1;min-width:0;accent-color:var(--accent);cursor:ew-resize}
+.maskOption output{min-width:24px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.brushHelp,.cutNotice{font-size:13px;line-height:1.5;color:var(--sub)}
+.cutNotice:not(:empty){border-radius:9px;padding:10px;background:var(--hover);color:var(--success)}
+.cutFooter{gap:9px;justify-content:end}
+.cutFooter span{flex:1}
+.cutFooter .bare{font-size:13px;height:39px}
+.cutFooter [data-mask=apply]{min-width:132px}
+.preview:has(img.cutObject){background:var(--hover)!important}
+.preview img.cutObject{object-fit:contain;inset:7%;width:86%;height:86%}
+.visual:has(img.cutObject){background:var(--hover)}
+.visual img.cutObject{object-fit:contain;inset:6%;width:88%;height:88%;filter:drop-shadow(0 3px 4px #141c1a21)}
+.detailActions{gap:6px;flex-wrap:wrap}
+.detailActions button{font-size:12.5px;gap:6px;padding:0 10px}
+.detailActions code{margin-right:auto}
+.capture .cutDraft{flex-wrap:wrap;justify-content:center;display:flex;gap:8px;align-items:center}
+.capture .cutDraft img{max-width:52%;object-fit:contain}
+.capture .cutDraft button{font-size:12px;padding-inline:9px}
+@media(max-width:720px){
+ dialog:has(.cutoutEditor){width:100%;max-height:97dvh;margin:auto 0 0}
+ dialog:has(.cutoutEditor) .body{padding:8px 13px calc(11px + env(safe-area-inset-bottom))}
+ dialog:has(.cutoutEditor) .top{padding:7px 12px 7px 16px}
+ dialog:has(.cutoutEditor) h2{font-size:17px}
+ .matteWork{grid-template-columns:minmax(0,1fr);gap:10px}
+ .cutStage{height:clamp(190px,42dvh,430px);min-height:0}
+ .cutoutEditor,.matteTools{gap:9px}
+ .cutAutomatic{flex-direction:row}
+ .cutAutomatic small{flex:1;font-size:11.5px}
+ .cutAutomatic .primary{max-width:58%;min-height:40px;padding-inline:9px;font-size:12.5px}
+ .cutBrushes{grid-template-columns:1.3fr 1.24fr .86fr .95fr .72fr;gap:4px}
+ .cutBrushes button{font-size:12px;padding:0 4px}
+ .cutBrushes button:last-child{grid-column:auto}
+ .maskOption{min-height:28px}
+ .matteToolbar,.cutUndo,.cutZoom{gap:2px}
+ .cutUndo .bare,.cutZoom .bare,.matteToolbar [data-mask=compare]{padding-inline:6px;height:36px;min-height:36px;min-width:30px}
+ .cutZoom [data-mask=fit]{min-width:40px}
+ .sampleChips{gap:8px}
+ .sampleChips button{width:19px;height:19px}
+ .cutFooter{gap:4px}
+ .cutFooter button{font-size:12px;padding:0 9px}
+ .cutFooter [data-mask=apply]{min-width:99px}
+ .brushHelp,.cutNotice{font-size:12px}
+ .cutNotice:not(:empty){padding:6px 8px}
+ .cutFooter{position:sticky;bottom:0;background:var(--surface);z-index:2;padding-block:4px}
+}
+@media(max-width:360px){
+ .cutBrushes button{font-size:11px}
+ .sampleChips{gap:5px;padding-inline:2px}
+ .sampleChips button{width:16px;height:16px}
+ .cutZoom [data-mask=fit]{min-width:32px}
+ .matteToolbar [data-mask=compare]{font-size:11.5px}
+}
+
+/* Batch previews are local drafts until the checked set is committed. */
+dialog:has(.cutBatch){width:min(920px,95vw)}
+dialog:has(.cutBatch) .body{padding:14px 19px 17px}
+.cutBatch{display:grid;min-width:0;gap:12px}
+.cutBatch [hidden]{display:none}
+.cutBatch button:disabled{opacity:.42;cursor:default}
+.batchIntro,.batchFinish,.batchProgress,.batchChoices article>div{display:flex;align-items:center;gap:9px}
+.batchIntro p{flex:1;font-size:13px;color:var(--text)}
+.batchIntro button,.batchProgress button,.batchFinish button{min-height:36px;font-size:13px;padding:0 12px}
+.batchIntro [aria-pressed=true]{background:#253a32;color:#fff}
+.batchProgress{min-height:36px;gap:13px}
+.batchProgress progress{flex:1;min-width:0;height:9px;accent-color:var(--accent)}
+.batchProgress span{font-size:12px;font-weight:555}
+.batchChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(173px,100%),1fr));gap:10px;overflow:auto;max-height:min(56dvh,600px);padding:3px;scrollbar-width:thin}
+.batchChoices article{border-radius:11px;background:var(--surface);box-shadow:0 0 0 1px var(--border);line-height:1.28;min-width:0;padding:5px}
+.batchChoices article:has(input:checked){box-shadow:0 0 0 1.5px #376858;background:var(--mist)}
+.batchChoices label{position:relative;display:grid;min-width:0;cursor:pointer;gap:3px}
+.batchChoices input{position:absolute;top:3px;left:3px;width:19px;height:19px;accent-color:var(--accent);cursor:pointer}
+.batchChoices label :is(b,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-inline:6px}
+.batchChoices label b{font-size:13.5px;font-weight:610}
+.batchChoices small,.batchChoices .resultState{font-size:12px;color:var(--sub)}
+.cutThumb{height:clamp(119px,17vh,180px);border-radius:8px;margin-bottom:4px;padding:6px;overflow:hidden}
+.cutThumb img{width:100%;height:100%;object-fit:contain;display:block}
+.batchChoices article>div{justify-content:space-between;margin:3px 1px 0 6px}
+.batchChoices .editMask{font-size:12px;height:34px;padding:0 6px;gap:4px;background:var(--hover)}
+.batchChoices .processing{box-shadow:0 0 0 2px var(--accent)}
+.batchFinish span{flex:1}
+.sheetControls .prepareCutouts{color:var(--brand-text);background:var(--yellow-fill);font-weight:610}
+.sheetControls .prepareCutouts:hover{background:var(--tint)}
+@media(max-width:520px){
+ dialog:has(.cutBatch){width:100%;margin:auto 0 0;max-height:97dvh}
+ dialog:has(.cutBatch) .body{padding:9px 10px 12px}
+ .batchChoices{grid-template-columns:repeat(2,minmax(0,1fr));max-height:49dvh}
+ .batchIntro p{font-size:12px}
+ .batchFinish,.batchChoices article>div{gap:4px}
+ .batchFinish button,.batchIntro button,.batchProgress button{padding-inline:7px;min-height:40px;font-size:12.5px}
+ .batchChoices article>div{margin-left:3px}
+ .batchChoices .resultState{font-size:11.5px}
+ .batchChoices .editMask .icon{display:none}
+}
+@container camera (width < 454px){
+ .canvasBoard .cameraBar:has(.prepareCutouts) .camButtons [data-camera=reset]{display:none}
+}

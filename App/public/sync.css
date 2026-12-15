@@ -1,0 +1,29 @@
+/* Loaded by the isolated sync workspace only. */
+.syncPanel,.syncPanel section{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.syncPanel h3{margin:0;font-size:14px}
+.syncPanel p,.syncForm p{font-size:13px;color:var(--text);line-height:1.55}
+.syncPanel small,.syncForm small{display:block;color:var(--sub);font-size:12px;line-height:1.55;margin-top:3px}
+.syncIntro,.syncPeer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.syncIntro{color:var(--brand-text)}
+.syncIntro strong{font-size:16px}
+.syncPeer{border-block:1px solid var(--border);padding:11px 0;flex-wrap:wrap}
+.syncPeer+.syncPeer{border-top:none}
+.syncPeer strong{font-size:13px;color:var(--text);font-weight:550}
+.syncActions{display:flex;gap:10px}
+.syncActions button{flex:1}
+.syncPanel summary{font-weight:560;padding:10px 0;cursor:pointer}
+.syncPanel details p+p{margin-top:10px}
+.syncRecent>div{border-top:1px solid var(--border);padding:11px 0;font-size:13px}
+.syncAttention{border-left:3px solid var(--amber);padding-left:12px}
+.syncAttention h3,.syncWarning{color:var(--amber)}
+.inventoryChip.syncOffline span::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-inline-start:5px;vertical-align:middle}
+.saved.syncWarning em{background:var(--amber)}
+.syncReview.stroke{justify-content:flex-start;text-align:left;height:auto;min-height:50px;padding:10px}
+.syncReview span{flex:1}
+.syncChoice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);padding:14px;border-radius:10px;cursor:pointer}
+.syncChoice input{margin:3px 0;accent-color:var(--accent);flex:none}
+.syncChoice:has(:checked){background:var(--tint);border-color:var(--accent)}
+.syncChoice p{margin-top:6px;white-space:pre-wrap}
+.syncChoice span,.syncPanel b,.syncPeer{min-width:0;overflow-wrap:anywhere}
+.syncChoice img{display:block;max-width:100%;max-height:160px;margin-top:8px;object-fit:contain}
+.syncForm .actions{position:sticky;bottom:0;background:var(--surface);padding:8px 0}

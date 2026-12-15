@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><title>Partfold — Inventory</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="icon" type="image/svg+xml" href="./mark-white.svg" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./atlas.css"><link rel="stylesheet" href="./photo.css"><link rel="stylesheet" href="./cutout.css">
+<link rel="stylesheet" href="./workspace.css"><link rel="stylesheet" href="./planning.css"><link rel="stylesheet" href="./views.css"><link rel="stylesheet" href="./categories.css">
+<link rel="stylesheet" href="./search.css"><link rel="stylesheet" href="./outline.css"><link rel="stylesheet" href="./return.css">
+<link rel="stylesheet" href="./help.css">
+<link rel="stylesheet" href="./themes.css">
+<script type="module" src="./app.mjs"></script></head>
+<body><div id="shell"><aside></aside><div id="shade" data-act="menu"></div><main><header></header><section id="content"></section></main></div>
+<dialog></dialog><div role="status" id="toast"></div><div id="print"></div>
+<!-- Ordered dither. A 4x4 Bayer tile adds one step of threshold variation
+     before five-level quantization. Preserve the original cutout alpha. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+ <defs><filter id="pf-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feImage width="4" height="4" x="0" y="0" preserveAspectRatio="none" style="image-rendering:pixelated"
+   href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAAAAACMmsGiAAAAHUlEQVR4nGPg6NBYwXDC40UGg8UOiRkMPypuRAAASJQIAdHQEPgAAAAASUVORK5CYII="/>
+  <feTile result="threshold"/>
+  <feColorMatrix in="SourceGraphic" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1"/>
+  <feComposite in2="threshold" operator="arithmetic" k2=".8" k3=".2"/>
+  <feComponentTransfer>
+   <feFuncR type="discrete" tableValues="0 .25 .5 .75 1"/>
+   <feFuncG type="discrete" tableValues="0 .25 .5 .75 1"/>
+   <feFuncB type="discrete" tableValues="0 .25 .5 .75 1"/>
+  </feComponentTransfer>
+  <feComposite in2="SourceGraphic" operator="in"/>
+ </filter></defs>
+</svg></body></html>

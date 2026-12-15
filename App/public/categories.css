@@ -1,0 +1,119 @@
+/* Category identity is carried by a shape, a name and a color. */
+.categoryField{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:8px;align-items:end}
+.categoryField .addChoice{width:42px;height:42px;padding:0}
+.categoryInput{display:flex;position:relative;align-items:center;min-width:0}
+.categorySymbol{pointer-events:none;position:absolute;display:grid;place-items:center;left:11px;color:var(--sub)}
+.categoryInput select{padding-left:35px;width:100%;height:42px;min-width:0;text-overflow:ellipsis}
+.classFields,.nextLevels{grid-template-columns:minmax(0,1fr)}
+.classSummary summary small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.classSummary,.classFields,.categoryField,.categoryField label{min-width:0}
+button.manageCategories{flex:none;padding:0 10px;height:34px;border-radius:7px;gap:6px;color:var(--text);font-size:12.5px}
+.groups button:not(:first-child) .icon,.recordCategory,.smallCategory .categorySymbol{color:var(--hue)}
+.groups button[aria-pressed=true] .icon{color:inherit}
+.groups button span{max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.groups{flex-wrap:nowrap;min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--sub) 29%,transparent) transparent}
+.groups button{flex:none;white-space:nowrap}
+.groups button:focus-visible{outline-offset:-2px}
+.categoryPath .icon:first-child{flex-shrink:0}
+.categoryPath button{color:color-mix(in srgb,var(--hue) 77%,var(--ink))}
+.recordCategory{display:flex;align-items:center;flex:none}
+:root[data-theme=dark] :is(.recordCategory,.categoryPath button,.categoryPath>.icon:first-child,.groups button[aria-pressed=false] .icon,.smallCategory .categorySymbol){color:color-mix(in srgb,var(--hue) 56%,white)}
+@container facets (width < 935px){
+ button.manageCategories{padding-inline:8px;width:36px}
+ .manageCategories span{display:none}
+}
+@container facets (width < 790px){
+ .filterRow{flex-wrap:nowrap}
+ .groups{display:flex}
+ button.manageCategories,.filterButton,.resetFilters{height:42px;min-width:41px}
+}
+@container facets (width < 650px){
+ .groups{display:none}
+ .filterRow{gap:5px}
+ .smallCategory{display:flex;align-items:center;position:relative;flex:1;min-width:0;height:42px}
+ .smallCategory>.icon{position:absolute;pointer-events:none;right:7px}
+ .smallCategory .categorySymbol .icon{position:static}
+ .smallCategory select{width:100%;font-size:14px;font-weight:560;text-overflow:ellipsis;background:var(--mist);height:100%;appearance:none;padding:0 25px 0 33px;border:1px solid var(--border);border-radius:8px}
+ .filterButton span{display:inline}
+}
+@container facets (width < 380px){.filterButton span{display:none}}
+
+/* Independent from the form beneath it, including on a phone. */
+dialog.categoryManager{width:min(540px,94vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+.categoryManager .top{padding:14px 18px 14px 22px;gap:7px}
+.categoryManager .top h2{flex:1;min-width:0;font-size:19px;letter-spacing:-.04em}
+.categoryManager .top .bare{flex:none;width:36px}
+.categoryManager :is(input,select){min-width:0;min-height:44px}
+.categoryManager h3{margin:0;overflow-wrap:anywhere}
+.treeBody{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding:19px 22px 18px}
+.treeBody :is(.field,.treeStyle){display:grid;grid-template-columns:minmax(0,1fr);gap:7px;font-size:13px;font-weight:560}
+.treeBody .field :is(input,select){width:100%;font-size:15px;text-overflow:ellipsis}
+.treeHead,.treeFoot,.categoryFeedback,.treeParent,.treeLine,.treeIconPicker,.treeIcon,.iconSearch,.treeName,.treeChild,.colorChoices{display:flex;align-items:center;gap:10px}
+.treeHead .primary{flex:none;padding-inline:12px;height:43px}
+.treeHead .iconSearch{flex:1}
+.treeFoot{justify-content:space-between;border-top:1px solid var(--border);padding-top:15px}
+.treeFoot small,.treeName small,.treeChild small{font-weight:450;font-size:12px;color:var(--sub);line-height:1.35;letter-spacing:0}
+.treeFoot button{min-height:42px}
+.categoryFeedback{gap:6px;color:var(--success);overflow-wrap:anywhere;font-size:13px}
+.treeParent{background:var(--mist);padding:10px;border-radius:10px;font-size:13px;overflow-wrap:anywhere}
+.treeScroll{overflow:auto;max-height:min(480px,54dvh);overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-block:5px}
+.treeScroll :focus-visible{outline-offset:-2px}
+.treeBranch{border-top:1px solid var(--border);padding:5px 0}
+.treeBranch:first-child{border-top:0;padding-top:0}
+.treeBranch:last-child{padding-bottom:0}
+.treeLine{gap:3px}
+.treeName,.treeChild{justify-content:flex-start;padding:8px 6px;min-width:0;text-align:left;overflow-wrap:anywhere}
+.treeName{flex:1;line-height:1.35;letter-spacing:-.025em;font-weight:620;font-size:14px}
+.treeName span:last-child{display:grid;gap:3px;min-width:0}
+.treeName>.icon,.treeChild>.icon:last-child,.treeTool{color:var(--sub)}
+.treeChild span,.treeName span:last-child{flex:1}
+.treeIcon{display:inline-flex;justify-content:center;flex:none;width:35px;height:35px;color:var(--swatch);background:color-mix(in srgb,var(--swatch) 11%,var(--surface));border-radius:9px}
+:root[data-theme=dark] .treeIcon{color:color-mix(in srgb,var(--swatch),white);background:color-mix(in srgb,var(--swatch) 26%,var(--surface))}
+.treeTool{flex:none;width:39px;height:42px;padding:0}
+.treeChildren{margin:4px 0 8px 23px;padding-left:9px;border-left:1px solid var(--border)}
+.treeChild{width:100%;min-height:40px;padding-inline:11px;gap:12px;font-size:13.5px}
+.treeChild small{font-variant-numeric:tabular-nums;padding-right:6px}
+.treeEmpty{text-align:center;padding:24px}
+.treeIconPicker{justify-content:flex-start;border:1px solid var(--border);border-radius:10px;padding:7px 10px;gap:12px}
+.treeIconPicker>.icon{margin-left:auto;color:var(--sub)}
+.colorChoices{gap:3px;flex-wrap:wrap}
+.colorChoice{width:39px;height:39px;padding:0;position:relative}
+.colorChoice:before{content:'';position:absolute;background:var(--swatch);width:27px;height:27px;border-radius:50%}
+.colorChoice .icon{color:#fff;visibility:hidden;position:relative}
+.colorChoice[aria-pressed=true]:before{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--swatch)}
+.colorChoice[aria-pressed=true] .icon{visibility:visible}
+.categoryManager .categoryError,.categoryManager .treeRemove{color:#ae3b26}
+:root[data-theme=dark] .categoryManager :is(.categoryError,.treeRemove){color:#ffa597}
+.categoryError:empty{display:none}
+.categoryManager button.confirmRemoval{background:#a03725;color:white}
+.categoryManager button.confirmRemoval:hover{background:#822617}
+.iconSearch{min-width:0;padding:0 11px;background:var(--mist);border:1px solid var(--border);border-radius:9px;color:var(--sub)}
+.iconSearch:focus-within{outline:2px solid var(--accent)}
+.categoryManager label.iconSearch input{width:100%;min-height:41px;padding:0;height:41px;background:none;border:none;color:var(--ink);outline:none;font-size:14px;box-shadow:none}
+.iconResults h4{font-size:12px;color:var(--sub);font-weight:550;margin:17px 0 6px}
+.iconResults section:first-child h4{margin-top:0}
+.iconGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(43px,1fr));gap:4px}
+.iconGrid button{border:1px solid var(--border);height:44px;padding:0}
+.iconGrid button[aria-pressed=true]{background:var(--tint);color:var(--brand-text);border-color:var(--brand-text)}
+@media(max-width:650px){
+ dialog.categoryManager{width:100%;max-height:94dvh;margin:auto 0 0}
+ .categoryManager .top{padding:11px 12px 11px 17px}
+ .treeBody{padding:14px 16px max(16px,env(safe-area-inset-bottom));gap:13px}
+ .treeBody .field :is(input,select),.categoryManager label.iconSearch input{font-size:16px}
+ .treeName{padding-inline:2px;gap:6px}
+ .treeName small{font-size:11px}
+ .treeName .treeIcon{width:29px;height:31px}
+ .treeScroll{max-height:53dvh}
+ .treeHead,.treeLine,.treeFoot{gap:5px}
+ .treeHead .primary{font-size:13px;padding:0 10px;gap:4px}
+ .treeTool{width:37px;height:44px}
+ .treeFoot button,.treeChild{min-height:44px}
+ .treeChild{padding-inline:8px}
+ .colorChoices{display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;border:1px solid var(--border);border-radius:10px;padding:6px}
+ .colorChoice{width:44px;height:44px}
+}
+@media(max-width:368px){
+ .treeHead{display:grid;grid-template-columns:minmax(0,1fr)}
+ .treeScroll{max-height:41dvh}
+ .treeFoot button{font-size:13px;padding-inline:9px}
+}

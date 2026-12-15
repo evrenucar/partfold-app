@@ -1,0 +1,88 @@
+.atlasOutline{--indent:26px;--limit:9;--pad-tree:10px;--top-tree:82px;--foldmark:27px;scroll-margin-top:var(--top-tree)}
+.outlinePath:not([hidden]){display:flex;align-items:center;min-width:0;gap:3px;padding:0;overflow:auto hidden;scrollbar-width:none;color:var(--sub)}
+.outlinePath .bare{flex:none;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;padding:5px 8px;min-height:32px;font-weight:600}
+.outlinePath .bare:last-child{color:var(--brand-text);background:var(--tint)}
+.outlineBar,.foldActions,.outlineNode,.outlineName,.outlineGlyph,.outlineMark,.outlineTail{display:flex;align-items:center}
+.outlineBar{position:sticky;top:var(--top-tree);z-index:2;min-height:52px;gap:8px;justify-content:space-between;background:var(--surface);border-bottom:1px solid var(--border);padding-block:5px}
+.outlineBar strong{font-weight:550;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.foldActions{flex:none;gap:4px}
+.foldActions .bare{min-height:35px;font-size:13px;gap:7px;padding:0 10px;color:var(--text);border-radius:7px}
+.foldActions .bare[aria-expanded=true]{background:var(--tint);color:var(--brand-text)}
+.foldActions .bare[data-outline=copy]{border:1px solid var(--border)}
+.foldActions .bare[data-outline=keys]{gap:0}
+.foldActions .bare:disabled{opacity:.42;cursor:default;background:none}
+.outlineHelp:not([hidden]){display:flex;align-items:center;padding:14px;flex-wrap:wrap;gap:12px 24px;font-size:13px;line-height:1.75;background:var(--mist);border-radius:8px}
+.outlineHelp small{font-size:12px;color:var(--sub);width:100%}
+.outlineHelp kbd{font:500 12px ui-monospace,Menlo,monospace;background:var(--surface);border:1px solid var(--border);padding:2px 6px;border-radius:4px}
+.outlineTree{padding-bottom:10vh}
+.outlineNode{--offset:calc(min(var(--level),var(--limit)) * var(--indent));position:relative;cursor:pointer;min-height:45px;padding:3px 6px 3px var(--pad-tree);gap:10px;color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--border) 52%,transparent);scroll-margin-block:calc(var(--top-tree) + 60px) 18px;font-size:14px}
+.outlineGroup{background:var(--muted-surface);font-weight:620;min-height:47px}
+.outlineStem{--elbow:calc(100% - var(--indent) + var(--foldmark) / 2);align-self:stretch;flex:none;width:var(--offset);margin:-3px -10px -3px 0;position:relative;overflow:hidden}
+.outlineStem i,.outlineStem::before{content:'';position:absolute;inset:0 auto 0 calc(var(--elbow) - var(--back,0) * var(--indent));border-left:1px solid var(--border)}
+.outlineStem.end::before{bottom:50%}
+.outlineStem::after{content:'';position:absolute;inset:50% 0 auto var(--elbow);border-top:1px solid var(--border)}
+.outlineMark,.outlineGlyph,.outlineTail{justify-content:center;flex:none}
+.outlineMark{width:var(--foldmark);color:var(--sub)}
+.outlineDot{width:6px;height:6px;border-radius:50%;background:var(--hue)}
+.outlineGlyph{width:28px;height:28px;overflow:hidden;border-radius:5px}
+.outlineGlyph img,.outlineGlyph svg:not(.icon){width:100%;height:100%;object-fit:contain}
+.outlineGlyph img{background:#fff}
+.outlineGlyph .icon{width:17px;height:17px;color:var(--sub)}
+.outlineAddress,.outlineSticker{font:550 12px ui-monospace,Menlo,monospace;letter-spacing:0;color:var(--sub)}
+.outlineAddress{background:var(--hover);color:var(--ink);border-radius:4px;padding:3px 6px;max-width:30%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+.outlineName{flex:1;min-width:0;gap:5px 13px;flex-wrap:wrap;overflow-wrap:anywhere;line-height:1.35}
+.outlineName small{color:var(--sub);font-weight:480;font-size:12px}
+.outlineAmount{font-size:13px;font-variant-numeric:tabular-nums;font-weight:550;min-width:92px;max-width:20%;text-align:right;color:var(--text);overflow-wrap:anywhere}
+.outlineGroup .outlineAmount{font-weight:480;color:var(--sub)}
+.outlineTail,.outlineNode .outlineInspect{width:32px;min-height:32px;flex:none;color:var(--sub);padding:0}
+.outlineNode .outlineInspect:hover{background:var(--surface);color:var(--brand-text)}
+.outlineNode:hover{background:var(--hover)}
+.outlineNode.inspected{background:var(--tint)}
+.outlineNode[aria-selected=true]{background:var(--tint);box-shadow:inset 3px 0 var(--accent)}
+.outlineNode:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:5px}
+.outlineNode[aria-selected=true] .outlineAddress{color:var(--on-btn);background:var(--btn)}
+.outlineGroup.context{color:var(--sub)}
+.dense .outlineNode{min-height:37px;padding-block:2px;font-size:13px}
+.dense .outlineStem{margin-block:-2px}
+.dense .outlineGroup{min-height:40px}
+.dense .outlineGlyph{width:25px;height:25px}
+@media (max-width:920px){.atlasOutline{--top-tree:69px}}
+@media (min-width:921px) and (max-height:820px){.atlasOutline{--top-tree:66px}}
+@container workspace (width < 850px){
+ .atlasOutline{--indent:21px;--limit:7;--foldmark:24px;--pad-tree:4px}
+ .foldActions .bare{padding-inline:8px}
+ .outlineAmount{min-width:75px}
+}
+@container workspace (width < 730px){
+ .foldActions .bare:is([data-outline=collapse],[data-outline=expand]) span{display:none}
+ .outlineSticker:not(.needed){display:none}
+ .outlineName{display:grid;gap:3px}
+ .outlineNode{gap:6px}
+ .outlineStem{margin-right:-6px}
+}
+@container workspace (width < 580px){
+ .atlasOutline{--indent:14px;--limit:5;--foldmark:18px;--pad-tree:1px}
+ .outlineBar{min-height:48px}
+ .outlineBar strong{font-size:12px}
+ .foldActions{gap:2px}
+ .foldActions .bare{padding:0 9px;min-height:38px}
+ .foldActions .bare span{display:none}
+ .outlineHelp:not([hidden]){gap:6px;align-items:start;flex-direction:column}
+ .outlineNode,.dense .outlineNode{min-height:47px;gap:5px;padding-right:2px;font-size:13px}
+ .outlineStem{margin-right:-5px}
+ .outlineGlyph,.dense .outlineGlyph{width:23px;height:23px}
+ .outlineGroup .outlineGlyph{display:none}
+ .outlineAddress{font-size:11px;padding:3px 5px}
+ .outlineName small{font-size:11px}
+ .outlineAmount{min-width:0;flex:none;font-size:12px;max-width:22%}
+ .outlineTail,.outlineNode .outlineInspect{width:31px;min-height:38px}
+ .outlineItem .outlineTail{display:none}
+ .outlineSticker.needed{font-size:10px}
+}
+@container workspace (width < 380px){
+ .atlasOutline{--indent:11px;--limit:5;--foldmark:16px}
+ .outlineBar{gap:4px}
+ .foldActions .bare{padding-inline:7px}
+ .outlineGroup .outlineAmount{font-size:11px}
+ .outlineItem:has(.needed) .outlineGlyph{display:none}
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="648" viewBox="0 0 1160 648" role="img" aria-labelledby="name description">
+<title id="name">Partfold runs with or without a Markdown editor</title>
+<desc id="description">Web, CLI and agent requests use the same inventory rules. The standalone folder stores records, history and media. Markdown notes and Obsidian views are optional. A verified example shows a four-pack move and a round trip through an editor.</desc>
+<defs><style>
+text{font-family:Helvetica,Arial,sans-serif;fill:#1e2826}
+.h{font-size:30px;font-weight:700;letter-spacing:-.7px}
+.k{font-size:13px;font-weight:650;letter-spacing:1.55px;fill:#65706c}
+.s{font-size:16px;fill:#5e6a66}
+.b{font-size:20px;font-weight:600;letter-spacing:-.35px}
+.code{font-family:Menlo,monospace;font-size:15px}
+.white{fill:#fff}.mint{fill:#a1e4ce}.green{fill:#12755b}.gray{fill:#bac6c2}.hot{fill:#c74008}
+.bg{fill:#fff;stroke:#d6ded9}
+.line{fill:none;stroke:#7e9089;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<path id="end" d="M-7 -5 0 0-7 5" class="line"/>
+<path id="start" d="M7 -5 0 0 7 5" class="line"/>
+</defs>
+<rect width="1160" height="648" fill="#f6f7f4" rx="20"/>
+<svg x="36" y="23" width="42" height="36" viewBox="0 0 296 250"><g fill="#111111" fill-rule="evenodd">
+<path id="symbol" transform="translate(16 17) scale(24)" d="M0 6L6 0 11 5 7 9 5 7 3 9ZM2 6L3 7 5 5 7 7 9 5 6 2Z"/>
+</g></svg>
+<text x="86" y="54" class="h">One core, with or without a notes app</text>
+<text x="1120" y="50" text-anchor="end" class="k">PARTFOLD   /   LOCAL STORAGE</text>
+<path d="M40 82H1120" stroke="#d7dcd7"/>
+<text class="k" x="40" y="118">01   SHARED RULES</text>
+<text class="k" x="426" y="118">02   LOCAL FILES</text>
+<text class="k" x="816" y="118">03   OPTIONAL</text>
+<rect x="40" y="140" width="326" height="253" rx="14" fill="#20312f"/>
+<rect x="426" y="140" width="330" height="253" rx="14" class="bg"/>
+<rect x="816" y="140" width="304" height="253" rx="14" class="bg"/>
+<path class="line" d="M367 268H425m-7-5 7 5-7 5m-44-10-7 5 7 5M757 268H815m-7-5 7 5-7 5m-44-10-7 5 7 5"/>
+<g transform="translate(62 0)">
+<text y="179" class="b white">Inventory runtime</text>
+<text y="206" class="s gray">Web, CLI and agent requests</text>
+<path d="M0 228H281" stroke="#455651"/>
+<text y="259" class="code mint">move 4 to Backpack</text>
+<text y="296" class="s white">Check revision and quantity</text>
+<text y="324" class="s white">Split the stock and log the move</text>
+<text y="366" class="s mint">Runs with the UI closed</text>
+</g>
+<g transform="translate(448 0)">
+<text y="179" class="b">Partfold folder</text>
+<text y="206" class="s">Enough to run the inventory</text>
+<path d="M0 228H286" stroke="#d7dcd7"/>
+<g class="code"><text y="259">Partfold.json</text><text y="291">Activity.jsonl</text><text y="323">Photos/</text><text y="355">References/</text></g>
+<g class="s" text-anchor="end"><text x="286" y="259">Current state</text><text x="286" y="291">History</text><text x="286" y="323">Images</text><text x="286" y="355">Attachments</text></g>
+</g>
+<g transform="translate(838 0)">
+<text y="179" class="b">Linked Markdown</text>
+<text y="206" class="s">Use any text editor</text>
+<path d="M0 228H260" stroke="#d7dcd7"/>
+<text y="259" class="s">Read and edit item notes.</text>
+<text y="286" class="s">Partfold checks changes</text>
+<text y="313" class="s">and records them in history.</text>
+<text y="355" class="s green">Obsidian adds tables and cards.</text>
+</g>
+<path d="M40 423H1120" stroke="#d7dcd7"/>
+<text class="k hot" x="40" y="461">VERIFIED   /   ROUND TRIP THROUGH ZIP</text>
+<g transform="translate(40 504)"><text class="b">8 packs added</text><text y="28" class="s">CLI only</text>
+<g fill="#e1eee8" stroke="#197961"><rect y="49" width="22" height="34" rx="4"/><rect x="26" y="49" width="22" height="34" rx="4"/><rect x="52" y="49" width="22" height="34" rx="4"/><rect x="78" y="49" width="22" height="34" rx="4"/><rect x="104" y="49" width="22" height="34" rx="4"/><rect x="130" y="49" width="22" height="34" rx="4"/><rect x="156" y="49" width="22" height="34" rx="4"/><rect x="182" y="49" width="22" height="34" rx="4"/></g></g>
+<g transform="translate(378 504)"><text class="b">4 moved into a backpack</text><text y="28" class="s">Renamed the other group in Markdown</text>
+<g stroke="#197961" fill="#e1eee8"><rect y="49" width="22" height="34" rx="4"/><rect x="26" y="49" width="22" height="34" rx="4"/><rect x="52" y="49" width="22" height="34" rx="4"/><rect x="78" y="49" width="22" height="34" rx="4"/></g>
+<g fill="#197961"><rect x="124" y="49" width="22" height="34" rx="4"/><rect x="150" y="49" width="22" height="34" rx="4"/><rect x="176" y="49" width="22" height="34" rx="4"/><rect x="202" y="49" width="22" height="34" rx="4"/></g></g>
+<g transform="translate(816 504)"><text class="b">Back in standalone mode</text><text y="28" class="s">Both groups kept their quantities.</text><text y="56" class="s">The edit and all 5 events survived.</text><text y="84" class="s green">The photo matched byte for byte.</text></g>
+<path class="line" d="M270 498H332m-8-6 8 6-8 6M704 498H766m-8-6 8 6-8 6"/>
+</svg>

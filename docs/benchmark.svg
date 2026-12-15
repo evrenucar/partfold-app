@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="648" viewBox="0 0 1160 648" role="img" aria-labelledby="name description">
+<title id="name">Partfold speed measurements, December 2026</title>
+<desc id="description">Bar charts compare a stock edit with standalone storage and linked notes for 40, 400 and 1000 items. The chart at right compares full to compact JSON responses. At 1000 items the smaller response uses 99.55% fewer bytes.</desc>
+<defs><style>
+text{font-family:Helvetica,Arial,sans-serif;fill:#1e2826}
+.h{font-size:30px;font-weight:700;letter-spacing:-.7px}
+.k{font-size:13px;font-weight:650;letter-spacing:1.55px;fill:#65706c}
+.s{font-size:16px;fill:#5e6a66}
+.b{font-size:20px;font-weight:600;letter-spacing:-.35px}
+.code{font-family:Menlo,monospace;font-size:15px}
+.white{fill:#fff}.mint{fill:#a1e4ce}.green{fill:#12755b}.gray{fill:#bac6c2}.hot{fill:#c74008}
+.bg{fill:#fff;stroke:#d6ded9}
+.line{fill:none;stroke:#7e9089;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<path id="end" d="M-7 -5 0 0-7 5" class="line"/>
+<path id="start" d="M7 -5 0 0 7 5" class="line"/>
+</defs>
+<rect width="1160" height="648" fill="#f6f7f4" rx="20"/>
+<svg x="36" y="23" width="42" height="36" viewBox="0 0 296 250"><g fill="#111111" fill-rule="evenodd">
+<path id="symbol" transform="translate(16 17) scale(24)" d="M0 6L6 0 11 5 7 9 5 7 3 9ZM2 6L3 7 5 5 7 7 9 5 6 2Z"/>
+</g></svg>
+<text x="86" y="54" class="h">How much work does one edit take?</text>
+<text x="1120" y="50" text-anchor="end" class="k">PARTFOLD   /   LOCAL TEST</text>
+<path d="M40 82H1120" stroke="#d7dcd7"/>
+<text class="k" x="40" y="120">01   SAVE ONE QUANTITY CHANGE</text>
+<text class="k" x="710" y="120">02   SEND IT TO AN OPEN CLIENT</text>
+<rect class="bg" x="40" y="140" width="638" height="340" rx="14"/>
+<rect fill="#20312f" x="710" y="140" width="410" height="340" rx="14"/>
+<circle cx="74" cy="176" r="6" fill="#148063"/><text x="89" y="182" class="s">Standalone</text>
+<circle cx="218" cy="176" r="6" fill="#59748a"/><text x="233" y="182" class="s">Linked Markdown</text>
+<text class="s" x="650" y="182" text-anchor="end">Median · milliseconds</text>
+<path d="M66 202H650" stroke="#d7dcd7"/>
+<text class="k mint" x="736" y="183">REPLY SIZE   /   BYTES</text>
+<text x="736" y="226" class="s gray">Items</text><text x="943" y="226" text-anchor="end" class="s gray">Full</text><text x="1092" y="226" text-anchor="end" class="s gray">Compact</text>
+<path d="M736 238H1092M736 363H1092" stroke="#4a605d"/>
+<text x="66" y="255" class="s">40 items</text>
+<rect x="177" y="228" width="89.698" height="16" fill="#148063" rx="3"/><text x="278.698" y="242" class="code">12.0</text>
+<rect x="177" y="253" width="238.77249999999998" height="16" fill="#59748a" rx="3"/><text x="427.7725" y="267" class="code">32.0</text>
+<g transform="translate(0 269)"><text x="736" class="code white">40</text><text x="943" text-anchor="end" class="code white">7,115</text><text x="1092" text-anchor="end" class="code mint">732</text></g>
+<text x="66" y="338" class="s">400 items</text>
+<rect x="177" y="311" width="115.47500000000001" height="16" fill="#148063" rx="3"/><text x="304.475" y="325" class="code">15.5</text>
+<rect x="177" y="336" width="329.3645" height="16" fill="#59748a" rx="3"/><text x="518.3645" y="350" class="code">44.2</text>
+<g transform="translate(0 305)"><text x="736" class="code white">400</text><text x="943" text-anchor="end" class="code white">65,211</text><text x="1092" text-anchor="end" class="code mint">732</text></g>
+<text x="66" y="421" class="s">1,000 items</text>
+<rect x="177" y="394" width="111.07950000000001" height="16" fill="#148063" rx="3"/><text x="300.0795" y="408" class="code">14.9</text>
+<rect x="177" y="419" width="401.4805" height="16" fill="#59748a" rx="3"/><text x="590.4805" y="433" class="code">53.9</text>
+<g transform="translate(0 341)"><text x="736" class="code white">1,000</text><text x="943" text-anchor="end" class="code white">162,891</text><text x="1092" text-anchor="end" class="code mint">732</text></g>
+<text x="736" y="409" class="h mint">99.55% smaller</text>
+<text x="736" y="443" class="s white">For 1,000 items in 40 locations</text>
+<text x="40" y="525" class="b">Fuzzy search</text>
+<text x="40" y="554" class="s">Under 0.4 ms with the index ready</text>
+<text x="417" y="525" class="b">First import</text>
+<text x="417" y="554" class="s">11 ms standalone · 4.82 s with notes</text>
+<text x="820" y="525" class="b">Reopen</text>
+<text x="820" y="554" class="s">1.4 ms standalone · 67 ms with notes</text>
+<path d="M40 581H1120" stroke="#d7dcd7"/>
+<text class="s" x="40" y="613">Local Mac · Synthetic inventory · Last row uses 1,000 items · Excludes network time and screen rendering</text>
+</svg>
